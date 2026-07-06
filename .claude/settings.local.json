@@ -32,7 +32,8 @@
       "Bash(echo \"exit:$?\")",
       "Bash(echo \"ignored-exit-code:$?\")",
       "Bash(echo \"ignored:$?\")",
-      "Bash(grep -rn \"//\\\\|/\\\\*\" vitest.config.ts next.config.ts postcss.config.mjs)"
+      "Bash(grep -rn \"//\\\\|/\\\\*\" vitest.config.ts next.config.ts postcss.config.mjs)",
+      "Bash(node -e \"console.log\\(require.resolve\\('next/font/google'\\)\\)\")"
     ],
     "additionalDirectories": [
       "h:\\Projekty\\imdb\\src\\app\\api\\movie",
