@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm -v)",
+      "Bash(corepack --version)",
+      "Bash(corepack enable *)",
+      "Bash(npm --version)",
+      "Bash(npm config *)",
+      "Bash(npm install *)",
+      "Bash(pnpm dlx *)",
+      "Bash(pnpm add *)",
+      "Bash(pnpm exec *)",
+      "Bash(echo \"EXIT:$?\")",
+      "Bash(curl -s https://ui.shadcn.com/r/styles/base-nova/form.json)",
+      "Bash(curl -s https://ui.shadcn.com/r/styles/new-york/form.json)",
+      "Bash(curl -s https://ui.shadcn.com/r/index.json)",
+      "Bash(rm -rf src/components/ui)",
+      "Bash(rm -f components.json)",
+      "Bash(pnpm remove *)",
+      "Bash(curl -s https://ui.shadcn.com/r/styles/radix-nova/form.json)",
+      "Bash(mkdir -p \"h:/Projekty/imdb/src/app/api/search\" \"h:/Projekty/imdb/src/app/api/movie/[id]\")",
+      "Bash(mkdir -p \"h:/Projekty/imdb/src/app/movie/[id]\" \"h:/Projekty/imdb/src/app/favorites\")",
+      "Bash(pnpm typecheck *)",
+      "Bash(pnpm lint *)",
+      "Bash(node -e ' *)",
+      "Bash(curl -s https://biomejs.dev/schemas/2.5.2/schema.json)",
+      "Bash(curl -s https://biomejs.dev/schemas/2.5.2/schema.json -o /tmp/biome-schema.json)",
+      "Bash(pnpm test:run)",
+      "Bash(pnpm build *)",
+      "Bash(OMDB_API_KEY=test_placeholder_key pnpm build)",
+      "Bash(git check-ignore *)",
+      "Bash(echo \"exit:$?\")",
+      "Bash(echo \"ignored-exit-code:$?\")",
+      "Bash(echo \"ignored:$?\")",
+      "Bash(grep -rn \"//\\\\|/\\\\*\" vitest.config.ts next.config.ts postcss.config.mjs)"
+    ],
+    "additionalDirectories": [
+      "h:\\Projekty\\imdb\\src\\app\\api\\movie",
+      "h:\\Projekty\\imdb\\src\\app\\movie"
+    ]
+  }
+}
