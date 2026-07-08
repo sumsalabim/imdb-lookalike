@@ -1,5 +1,7 @@
 export const PAGE_SIZE = 10;
 
+export const MAX_PAGES = 100;
+
 export const MOVIE_TYPES = [
   { value: "movie", label: "Movie" },
   { value: "series", label: "Series" },

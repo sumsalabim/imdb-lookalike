@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { SearchForm } from "@/components/search/search-form";
 import { SearchResults } from "@/components/search/search-results";
 import { getQueryClient } from "@/lib/get-query-client";
-import { searchMovies } from "@/lib/omdb/client";
+import { OmdbError, searchMovies } from "@/lib/omdb/client";
 import { movieQueryKeys } from "@/lib/omdb/queries";
 import { parseMovieSearchParams, type RawSearchParams } from "@/lib/omdb/search-params";
 
@@ -27,7 +27,16 @@ export default async function HomePage({ searchParams }: HomePageProps) {
   if (params) {
     await queryClient.prefetchQuery({
       queryKey: movieQueryKeys.search(params),
-      queryFn: () => searchMovies(params),
+      queryFn: async () => {
+        try {
+          return await searchMovies(params);
+        } catch (error) {
+          if (error instanceof OmdbError && error.message === "Movie not found!") {
+            return { results: [], totalResults: 0 };
+          }
+          throw error;
+        }
+      },
     });
   }
 
@@ -43,7 +52,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         </HydrationBoundary>
       ) : (
         <p className="text-muted-foreground">
-          Start typing to search for movies, series, or episodes.
+          Search for movies, series, or episodes to get started.
         </p>
       )}
     </div>
