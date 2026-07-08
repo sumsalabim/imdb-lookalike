@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 
+import { FavoriteToggle } from "@/components/favorites/favorite-toggle";
 import { MovieJsonLd } from "@/components/movie/movie-json-ld";
 import { MoviePoster } from "@/components/movie/movie-poster";
 import { RatingBadges } from "@/components/movie/rating-badges";
@@ -83,6 +84,16 @@ export function MovieDetails({ imdbId }: { imdbId: string }) {
         <div className="flex flex-col gap-4">
           <div className="flex items-start justify-between gap-4">
             <h1 className="text-3xl font-bold">{data.Title}</h1>
+            <FavoriteToggle
+              movie={{
+                imdbID: data.imdbID,
+                Title: data.Title,
+                Year: data.Year,
+                Type: data.Type,
+                Poster: data.Poster,
+              }}
+              className="shrink-0"
+            />
           </div>
           <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
             <span>{data.Year}</span>

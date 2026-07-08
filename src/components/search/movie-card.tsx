@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { FavoriteToggle } from "@/components/favorites/favorite-toggle";
 import { MoviePoster } from "@/components/movie/movie-poster";
 import { Badge } from "@/components/ui/badge";
 import type { OmdbSearchResult } from "@/lib/omdb/types";
@@ -32,6 +33,9 @@ export function MovieCard({ movie }: MovieCardProps) {
             {movie.Type}
           </Badge>
         </div>
+      </div>
+      <div className="absolute top-2 right-2 z-10">
+        <FavoriteToggle movie={movie} className="bg-background/80 hover:bg-background" />
       </div>
     </div>
   );
