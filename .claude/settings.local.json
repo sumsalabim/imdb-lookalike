@@ -33,11 +33,46 @@
       "Bash(echo \"ignored-exit-code:$?\")",
       "Bash(echo \"ignored:$?\")",
       "Bash(grep -rn \"//\\\\|/\\\\*\" vitest.config.ts next.config.ts postcss.config.mjs)",
-      "Bash(node -e \"console.log\\(require.resolve\\('next/font/google'\\)\\)\")"
+      "Bash(node -e \"console.log\\(require.resolve\\('next/font/google'\\)\\)\")",
+      "Bash(echo \"PROJECT_NOTES.md\" >> h:/Projekty/imdb/.git/info/exclude && tail -3 h:/Projekty/imdb/.git/info/exclude)",
+      "Bash(pnpm lint:fix)",
+      "Bash(git add *)",
+      "Bash(git restore *)",
+      "Bash(git commit -m 'Add homepage search with filters and pagination *)",
+      "Bash(git commit -m 'Add movie details view *)",
+      "Bash(git commit -m 'Add favorites with hydration-safe persistence *)",
+      "Bash(git commit -m 'Add project README *)",
+      "Bash(pnpm dev *)",
+      "Bash(curl -s -w \"\\\\nHTTP %{http_code}\\\\n\" \"http://localhost:3100/api/search?q=a\")",
+      "Bash(curl -s -w \"\\\\nHTTP %{http_code}\\\\n\" \"http://localhost:3100/api/movie/tt0000000\")",
+      "Bash(curl -s -w \"\\\\nHTTP %{http_code}\\\\n\" \"http://localhost:3100/api/search?q=zzzzqqq\")",
+      "Bash(git commit *)",
+      "Bash(GIT_SEQUENCE_EDITOR=: git rebase -i --autosquash 6c131eb~1)",
+      "Bash(git stash *)",
+      "Bash(curl -s \"http://localhost:3100/?q=matrix&year=1999\")",
+      "Bash(curl -s \"http://localhost:3100/robots.txt\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" \"http://localhost:3100/sitemap.xml\")",
+      "PowerShell(npm run lint)",
+      "PowerShell(npm run typecheck)",
+      "PowerShell(npx biome check src/components/search/search-form.tsx src/components/search/filters.tsx src/components/ui/button.tsx src/components/ui/select.tsx src/components/layout/header.tsx)",
+      "PowerShell(npm run test:run)",
+      "PowerShell(npm run dev)",
+      "PowerShell(if \\(Test-Path \"$env:LOCALAPPDATA\\\\ms-playwright\"\\) { ls \"$env:LOCALAPPDATA\\\\ms-playwright\" | Select-Object Name } else { \"no browsers dir\" })",
+      "PowerShell(npx playwright install chromium-headless-shell)",
+      "PowerShell(npx biome check src/components/search/search-form.tsx src/components/search/filters.tsx)",
+      "PowerShell($r = Invoke-WebRequest -Uri \"http://localhost:3000/api/search?q=matrix&type=movie&year=1999&page=1\" -UseBasicParsing; $json = $r.Content | ConvertFrom-Json; \"Status: $\\($r.StatusCode\\), totalResults: $\\($json.totalResults\\), first: $\\($json.results[0].Title\\) \\($\\($json.results[0].Year\\)\\)\")",
+      "PowerShell(npx biome check src/lib/constants.ts src/lib/omdb/search-params.ts src/lib/omdb/types.ts)",
+      "PowerShell($html = \\(Invoke-WebRequest -Uri \"http://localhost:3000/?q=friends\" -UseBasicParsing\\).Content; if \\($html -match 'Episode'\\) { \"Episode still in HTML\" } else { \"Episode option gone\" }; $html2 = \\(Invoke-WebRequest -Uri \"http://localhost:3000/?q=friends&type=episode\" -UseBasicParsing\\).Content; if \\($html2 -match 'All types'\\) { \"type=episode -> select shows All types\" } else { \"unexpected select state\" })",
+      "PowerShell($html = \\(Invoke-WebRequest -Uri \"http://localhost:3000/?q=friends\" -UseBasicParsing\\).Content; \"cmatch Episode: $\\($html -cmatch '>Episode<'\\)\"; [regex]::Matches\\($html, '.{30}[Ee]pisode.{10}'\\) | ForEach-Object { $_.Value } | Select-Object -First 6)",
+      "Skill(simplify)",
+      "Skill(simplify:*)",
+      "PowerShell(npx biome check src/lib/constants.ts src/lib/omdb/search-params.ts src/components/search/search-form.tsx src/components/search/filters.tsx)",
+      "PowerShell($html = \\(Invoke-WebRequest -Uri \"http://localhost:3000/?q=friends&type=series\" -UseBasicParsing\\).Content; \"Episode option: $\\($html -cmatch '>Episode<'\\)\"; \"form ok: $\\($html -cmatch 'Search movies or series'\\)\"; $r = Invoke-WebRequest -Uri \"http://localhost:3000/api/search?q=friends&type=series\" -UseBasicParsing; $json = $r.Content | ConvertFrom-Json; \"API: $\\($r.StatusCode\\), results: $\\($json.totalResults\\)\")"
     ],
     "additionalDirectories": [
       "h:\\Projekty\\imdb\\src\\app\\api\\movie",
-      "h:\\Projekty\\imdb\\src\\app\\movie"
+      "h:\\Projekty\\imdb\\src\\app\\movie",
+      "h:\\Projekty\\imdb\\.git\\info"
     ]
   }
 }

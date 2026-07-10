@@ -11,7 +11,7 @@ export function Header() {
       >
         <Link
           href="/"
-          className="flex items-center gap-2 rounded-md text-lg font-bold tracking-tight text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="flex items-center gap-2 rounded-md text-lg font-bold tracking-tight text-foreground transition-colors outline-none hover:text-primary focus-visible:ring-2 focus-visible:ring-ring"
         >
           <span className="rounded-sm bg-primary px-1.5 py-0.5 text-sm font-black text-primary-foreground">
             IMDb

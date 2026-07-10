@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import type { MovieType } from "@/lib/constants";
+
 const omdbErrorSchema = z.object({
   Response: z.literal("False"),
   Error: z.string(),
@@ -66,7 +68,7 @@ export type OmdbMovieDetailsResponse = z.infer<typeof omdbMovieDetailsResponseSc
 
 export type MovieSearchParams = {
   query: string;
-  type?: "movie" | "series" | "episode";
+  type?: MovieType;
   year?: string;
   page?: number;
 };

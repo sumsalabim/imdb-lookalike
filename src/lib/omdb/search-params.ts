@@ -1,3 +1,4 @@
+import { isMovieType } from "@/lib/constants";
 import type { MovieSearchParams } from "@/lib/omdb/types";
 
 export type RawSearchParams = Record<string, string | string[] | undefined>;
@@ -18,7 +19,7 @@ export function parseMovieSearchParams(raw: RawSearchParams): MovieSearchParams 
 
   return {
     query,
-    type: type === "movie" || type === "series" || type === "episode" ? type : undefined,
+    type: isMovieType(type) ? type : undefined,
     year: year || undefined,
     page: page ? Number(page) : 1,
   };

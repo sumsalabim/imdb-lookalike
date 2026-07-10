@@ -52,7 +52,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         </HydrationBoundary>
       ) : (
         <p className="text-muted-foreground">
-          Search for movies, series, or episodes to get started.
+          Search for movies or series to get started.
         </p>
       )}
     </div>
